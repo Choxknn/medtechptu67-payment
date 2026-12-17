@@ -1,0 +1,1422 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>แบบทดสอบโลหิตวิทยา (Hemato 3–5) แบบ 5 ตัวเลือก</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --ink: #0f172a;
+      --muted: #475569;
+      --brand: #0f766e;
+      --brand-hover: #0d9488;
+      --brand-light: #f0fdfa;
+      --brand-border: #99f6e4;
+      --brand-ink: #ffffff;
+      --correct-bg: #ecfdf5;
+      --correct-border: #10b981;
+      --correct-ink: #065f46;
+      --wrong-bg: #fef2f2;
+      --wrong-border: #ef4444;
+      --wrong-ink: #991b1b;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .title-group p {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-btn {
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--brand);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .btn {
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:focus-visible, .mode-btn:focus-visible, .filter-tab:focus-visible, .option-btn:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: var(--brand-ink);
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .progress-bar-wrap {
+      height: 4px;
+      background: #e2e8f0;
+      width: 100%;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--brand);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .toolbar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-tab {
+      font: inherit;
+      font-size: 0.83rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-tab:hover {
+      border-color: #cbd5e1;
+      color: var(--ink);
+    }
+
+    .filter-tab.active {
+      background: var(--brand-light);
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .status-summary {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .score-pill {
+      background: var(--brand-light);
+      color: var(--brand);
+      border: 1px solid var(--brand-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .result-banner {
+      display: none;
+      background: var(--surface);
+      border: 2px solid var(--brand);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .result-banner.visible {
+      display: flex;
+    }
+
+    .result-info h2 {
+      margin: 0 0 4px;
+      font-size: 1.2rem;
+      color: var(--ink);
+    }
+
+    .result-info p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s ease;
+    }
+
+    .question-card.answered-correct {
+      border-color: #6ee7b7;
+    }
+
+    .question-card.answered-wrong {
+      border-color: #fca5a5;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .q-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--brand);
+      background: var(--brand-light);
+      padding: 3px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--brand-border);
+    }
+
+    .q-status {
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .q-status.correct {
+      color: var(--correct-ink);
+    }
+
+    .q-status.wrong {
+      color: var(--wrong-ink);
+    }
+
+    .q-title {
+      margin: 0 0 14px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .option-btn {
+      font: inherit;
+      text-align: left;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.12s ease;
+      font-size: 0.94rem;
+      line-height: 1.45;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.84rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      transition: all 0.12s ease;
+    }
+
+    .opt-text {
+      flex: 1;
+      padding-top: 1px;
+    }
+
+    /* Selected in Exam mode (before grading) */
+    .option-btn.selected {
+      background: var(--brand-light);
+      border-color: var(--brand);
+      color: var(--ink);
+    }
+
+    .option-btn.selected .opt-letter {
+      background: var(--brand);
+      color: #ffffff;
+      border-color: var(--brand);
+    }
+
+    /* Revealed states */
+    .option-btn.correct-choice {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-ink);
+      font-weight: 600;
+    }
+
+    .option-btn.correct-choice .opt-letter {
+      background: var(--correct-border);
+      color: #ffffff;
+      border-color: var(--correct-border);
+    }
+
+    .option-btn.wrong-choice {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-ink);
+    }
+
+    .option-btn.wrong-choice .opt-letter {
+      background: var(--wrong-border);
+      color: #ffffff;
+      border-color: var(--wrong-border);
+    }
+
+    .explanation-box {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 15px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border-left: 4px solid var(--brand);
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .explanation-box.visible {
+      display: block;
+    }
+
+    .explanation-box strong {
+      color: var(--brand);
+    }
+
+    .footer-actions {
+      margin-top: 24px;
+      padding: 18px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .controls-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .question-card {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="title-group">
+        <h1>แบบทดสอบโลหิตวิทยา (Hemato 3–5)</h1>
+        <p>แบบทดสอบปรนัย 5 ตัวเลือก (A–E) จำนวน 49 ข้อ พร้อมเฉลยและคำอธิบาย</p>
+      </div>
+      <div class="controls-group">
+        <div class="mode-switch" role="group" aria-label="โหมดการทำข้อสอบ">
+          <button type="button" class="mode-btn active" id="modeInstantBtn" onclick="setMode('instant')">เฉลยทันทีทีละข้อ</button>
+          <button type="button" class="mode-btn" id="modeExamBtn" onclick="setMode('exam')">ส่งตรวจพร้อมกัน</button>
+        </div>
+        <button type="button" class="btn btn-primary" id="submitExamBtn" style="display:none;" onclick="submitExam()">ส่งคำตอบตรวจคะแนน</button>
+        <button type="button" class="btn btn-secondary" onclick="resetQuiz()">เริ่มทำใหม่</button>
+      </div>
+    </div>
+    <div class="progress-bar-wrap" aria-hidden="true">
+      <div class="progress-bar-fill" id="progressBar"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="toolbar-card" aria-label="ตัวกรองหมวดหมู่และสถานะ">
+      <div class="filter-tabs" role="tablist">
+        <button type="button" class="filter-tab active" data-cat="all" onclick="setCategory('all')">ทั้งหมด (49 ข้อ)</button>
+        <button type="button" class="filter-tab" data-cat="1" onclick="setCategory('1')">หมวดที่ 1: พื้นฐาน Hb &amp; Thalassemia (14)</button>
+        <button type="button" class="filter-tab" data-cat="2" onclick="setCategory('2')">หมวดที่ 2: บทที่ 4 การตรวจ Lab &amp; พันธุศาสตร์ (16)</button>
+        <button type="button" class="filter-tab" data-cat="3" onclick="setCategory('3')">หมวดที่ 3: บทที่ 5 Hemolysis &amp; Normocytic Anemia (19)</button>
+      </div>
+      <div class="status-summary">
+        <span id="answeredCounter">ตอบแล้ว 0 / 49 ข้อ</span>
+        <span class="score-pill" id="scorePill">คะแนน: 0 / 49</span>
+      </div>
+    </section>
+
+    <section class="result-banner" id="resultBanner" aria-live="polite">
+      <div class="result-info">
+        <h2 id="resultHeadline">สรุปผลการทำแบบทดสอบ</h2>
+        <p id="resultSubtext">คุณสามารถเลื่อนดูเฉลยและคำอธิบายของแต่ละข้อได้ด้านล่าง</p>
+      </div>
+      <div>
+        <button type="button" class="btn btn-primary" onclick="resetQuiz()">ทำแบบทดสอบใหม่อีกครั้ง</button>
+      </div>
+    </section>
+
+    <div class="question-list" id="questionList"></div>
+
+    <div class="footer-actions">
+      <span id="footerProgressText" style="font-size:0.9rem;color:var(--muted);font-weight:600;">ทำครบทุกข้อเพื่อทบทวนเนื้อหาจากสไลด์ทั้งหมด</span>
+      <div style="display:flex;gap:10px;">
+        <button type="button" class="btn btn-primary" id="footerSubmitBtn" style="display:none;" onclick="submitExam()">ส่งคำตอบตรวจคะแนน</button>
+        <button type="button" class="btn btn-secondary" onclick="window.scrollTo({top:0, behavior:'smooth'})">กลับขึ้นด้านบน</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const QUESTIONS = [
+      {
+        id: 1,
+        cat: "1",
+        catTitle: "หมวดที่ 1: ความรู้พื้นฐานเกี่ยวกับ Hemoglobin และ Thalassemia",
+        q: "ข้อใดเป็นลักษณะของ Thalassemic face ที่พบในผู้ป่วยโรคธาลัสซีเมียชนิดรุนแรง?",
+        options: [
+          "หน้ากลมเหมือนพระจันทร์ (Moon face) แก้มแดง ตับม้ามปกติ",
+          "หน้าผากแคบ โหนกแก้มต่ำ จมูกโด่ง คางยื่น",
+          "หน้าผากกว้าง โหนกแก้มสูง ดั้งจมูกแฟบ ร่วมกับมีตับและม้ามโต",
+          "ใบหน้าเรียวเล็ก ตาโปน คอพอกโต ม้ามไม่โต",
+          "หนังตาตก ปากเบี้ยว ดั้งจมูกสันคม ตับโตเพียงอย่างเดียว"
+        ],
+        answer: 2,
+        exp: "ลักษณะ Thalassemic face คือ หน้าผากกว้าง โหนกแก้มสูง ดั้งจมูกแฟบ ร่วมกับมีตับ-ม้ามโต"
+      },
+      {
+        id: 2,
+        cat: "1",
+        catTitle: "หมวดที่ 1: ความรู้พื้นฐานเกี่ยวกับ Hemoglobin และ Thalassemia",
+        q: "Hb H inclusion bodies พบได้ในผู้ที่มี Hemoglobin ชนิดใด?",
+        options: [
+          "α-globin tetramer (α₄)",
+          "β-globin tetramer (β₄)",
+          "γ-globin tetramer (γ₄)",
+          "δ-globin tetramer (δ₄)",
+          "α₂β₂ dimer"
+        ],
+        answer: 1,
+        exp: "Hb H เกิดจากการรวมตัวของสาย β-globin 4 สาย คือ β-globin tetramer (β₄)"
+      },
+      {
+        id: 3,
+        cat: "1",
+        catTitle: "หมวดที่ 1: ความรู้พื้นฐานเกี่ยวกับ Hemoglobin และ Thalassemia",
+        q: "ข้อใดคือ Genotype ของโรค β-Thalassemia ชนิดรุนแรง (ไม่สร้างสาย β-globin เลย)?",
+        options: [
+          "β / β",
+          "β⁺ / β",
+          "β⁰ / β",
+          "β⁺ / β⁺",
+          "β⁰ / β⁰"
+        ],
+        answer: 4,
+        exp: "Genotype ของ β-Thalassemia ชนิดรุนแรงตามสไลด์คือ β⁰ / β⁰"
+      },
+      {
+        id: 4,
+        cat: "1",
+        catTitle: "หมวดที่ 1: ความรู้พื้นฐานเกี่ยวกับ Hemoglobin และ Thalassemia",
+        q: "ความผิดปกติของ Hemoglobin แบ่งออกเป็น 2 กลุ่มหลักตามข้อใด?",
+        options: [
+          "ความผิดปกติเชิงปริมาณ (Amount) และ ความผิดปกติเชิงคุณภาพ (Structure หรือ Hemoglobinopathy)",
+          "ความผิดปกติของเม็ดเลือดแดงตัวอ่อน และ ความผิดปกติของเม็ดเลือดแดงตัวแก่",
+          "ความผิดปกติของธาตุเหล็ก (Iron) และ ความผิดปกติของวงแหวน Porphyrin",
+          "ความผิดปกติระดับโครโมโซมเพศ และ ความผิดปกติระดับไมโทคอนเดรีย",
+          "ความผิดปกติของการสังเคราะห์ Heme และ ความผิดปกติของเอนไซม์ G6PD"
+        ],
+        answer: 0,
+        exp: "ความผิดปกติของ Hemoglobin แบ่งเป็น 1. ความผิดปกติเชิงปริมาณ (Amount) และ 2. ความผิดปกติเชิงคุณภาพ (Structure หรือ Hemoglobinopathy)"
+      },
+      {
+        id: 5,
+        cat: "1",
+        catTitle: "หมวดที่ 1: ความรู้พื้นฐานเกี่ยวกับ Hemoglobin และ Thalassemia",
+        q: "ข้อใดจัดว่าเป็นโรคธาลัสซีเมียชนิดรุนแรง โดยสาธารณสุขของประเทศไทยให้ทำการควบคุมและป้องกัน?",
+        options: [
+          "Hb H disease, Hb E trait, α-thalassemia 1 trait",
+          "Hb Bart's hydrop fetalis, Homozygous β-thalassemia, β-thalassemia/Hb E disease",
+          "Homozygous Hb E, Hb Constant Spring trait, β-thalassemia trait",
+          "Hb EF Bart's disease, Hb H disease, Homozygous Hb C",
+          "α-thalassemia 2 trait, β-thalassemia intermedia, Sickle cell trait"
+        ],
+        answer: 1,
+        exp: "โรคธาลัสซีเมียชนิดรุนแรง 3 โรคที่สาธารณสุขไทยให้ควบคุมและป้องกัน ได้แก่ Hb Bart's hydrop fetalis, Homozygous β-thalassemia, และ β-thalassemia/Hb E disease"
+      },
+      {
+        id: 6,
+        cat: "1",
+        catTitle: "หมวดที่ 1: ความรู้พื้นฐานเกี่ยวกับ Hemoglobin และ Thalassemia",
+        q: "หากมียีนผิดปกติเพียง allele เดียว ที่ได้รับมาจากบิดาหรือมารดา เรียกว่าอะไร?",
+        options: [
+          "Thalassemia major",
+          "Thalassemia intermedia",
+          "Thalassemia trait หรือ carrier",
+          "Compound heterozygous thalassemia",
+          "Homozygous thalassemia"
+        ],
+        answer: 2,
+        exp: "หากมียีนผิดปกติเพียง allele เดียวที่ได้รับมาจากบิดาหรือมารดา เรียกว่า Thalassemia trait or carrier (พาหะ)"
+      },
+      {
+        id: 7,
+        cat: "1",
+        catTitle: "หมวดที่ 1: ความรู้พื้นฐานเกี่ยวกับ Hemoglobin และ Thalassemia",
+        q: "Hb EF Bart's disease เป็น Thalassemia ที่เกิดจากความผิดปกติบนสาย globin gene สายใด?",
+        options: [
+          "α-globin gene เพียงอย่างเดียว",
+          "β-globin gene เพียงอย่างเดียว",
+          "α-globin gene และ β-globin gene",
+          "γ-globin gene และ δ-globin gene",
+          "ζ-globin gene และ ε-globin gene"
+        ],
+        answer: 2,
+        exp: "Hb EF Bart's disease เกิดจากความผิดปกติร่วมกันบน α-globin gene และ β-globin gene"
+      },
+      {
+        id: 8,
+        cat: "1",
+        catTitle: "หมวดที่ 1: ความรู้พื้นฐานเกี่ยวกับ Hemoglobin และ Thalassemia",
+        q: "การถ่ายทอดทางพันธุกรรมของโรค Thalassemia เป็นแบบใด?",
+        options: [
+          "Autosomal dominant inherited",
+          "Autosomal recessive inherited",
+          "X-linked recessive inherited",
+          "X-linked dominant inherited",
+          "Mitochondrial inherited"
+        ],
+        answer: 1,
+        exp: "การถ่ายทอดทางพันธุกรรมของโรค Thalassemia เป็นแบบ Autosomal recessive inherited (ยีนด้อยบนโครโมโซมร่างกาย)"
+      },
+      {
+        id: 9,
+        cat: "1",
+        catTitle: "หมวดที่ 1: ความรู้พื้นฐานเกี่ยวกับ Hemoglobin และ Thalassemia",
+        q: "β⁺ thalassemia หมายความว่าอะไร?",
+        options: [
+          "ไม่มีการสร้างสาย β-globin chain เลย",
+          "มีการสร้างสาย β-globin chain เพิ่มขึ้นกว่าปกติ",
+          "มีการสร้างสาย β-globin chain ลดลง",
+          "มีการสร้างสาย α-globin chain ลดลง",
+          "มีการกลายพันธุ์ที่ทำให้สาย β-globin ยาวขึ้นกว่าปกติ"
+        ],
+        answer: 2,
+        exp: "β⁺ thalassemia หมายถึง มีการสร้างสาย β-globin chain ลดลง"
+      },
+      {
+        id: 10,
+        cat: "1",
+        catTitle: "หมวดที่ 1: ความรู้พื้นฐานเกี่ยวกับ Hemoglobin และ Thalassemia",
+        q: "β-chain และ α-chain มีกรดอะมิโนชนิดละกี่ตัว ตามลำดับ?",
+        options: [
+          "β-chain มีกรดอะมิโน 141 ตัว, α-chain มีกรดอะมิโน 146 ตัว",
+          "β-chain มีกรดอะมิโน 146 ตัว, α-chain มีกรดอะมิโน 141 ตัว",
+          "β-chain มีกรดอะมิโน 140 ตัว, α-chain มีกรดอะมิโน 140 ตัว",
+          "β-chain มีกรดอะมิโน 146 ตัว, α-chain มีกรดอะมิโน 146 ตัว",
+          "β-chain มีกรดอะมิโน 141 ตัว, α-chain มีกรดอะมิโน 141 ตัว"
+        ],
+        answer: 1,
+        exp: "β-chain มีกรดอะมิโน 146 ตัว และ α-chain มีกรดอะมิโน 141 ตัว"
+      },
+      {
+        id: 11,
+        cat: "1",
+        catTitle: "หมวดที่ 1: ความรู้พื้นฐานเกี่ยวกับ Hemoglobin และ Thalassemia",
+        q: "Hb A ประกอบด้วยสายโกลบินชนิดใด?",
+        options: [
+          "α₂γ₂",
+          "α₂δ₂",
+          "α₂β₂",
+          "ζ₂ε₂",
+          "β₄"
+        ],
+        answer: 2,
+        exp: "Hb A ประกอบด้วยสายโกลบิน α₂β₂"
+      },
+      {
+        id: 12,
+        cat: "1",
+        catTitle: "หมวดที่ 1: ความรู้พื้นฐานเกี่ยวกับ Hemoglobin และ Thalassemia",
+        q: "Hemoglobin ที่พบได้ในคนปกติที่มีอายุมากกว่า 1 ปี ประกอบด้วย Hemoglobin ชนิดใดบ้าง?",
+        options: [
+          "Hb Gower 1, Hb Gower 2, Hb Portland",
+          "Hb A, Hb A₂, Hb F",
+          "Hb A, Hb E, Hb F",
+          "Hb F, Hb Bart's, Hb H",
+          "Hb A, Hb A₂, Hb CS"
+        ],
+        answer: 1,
+        exp: "ในคนปกติที่มีอายุมากกว่า 1 ปี จะพบ Hb A, Hb A₂ และ Hb F"
+      },
+      {
+        id: 13,
+        cat: "1",
+        catTitle: "หมวดที่ 1: ความรู้พื้นฐานเกี่ยวกับ Hemoglobin และ Thalassemia",
+        q: "Hb ชนิดใดในคนปกติ ที่พบ % มากที่สุด?",
+        options: [
+          "Hb F",
+          "Hb A₂",
+          "Hb A",
+          "Hb Gower 1",
+          "Hb Portland"
+        ],
+        answer: 2,
+        exp: "Hb A เป็นฮีโมโกลบินที่พบสัดส่วน % มากที่สุดในคนปกติ"
+      },
+      {
+        id: 14,
+        cat: "1",
+        catTitle: "หมวดที่ 1: ความรู้พื้นฐานเกี่ยวกับ Hemoglobin และ Thalassemia",
+        q: "Embryonic hemoglobin ได้แก่ข้อใด?",
+        options: [
+          "Hb A, Hb A₂, Hb F",
+          "Hb Bart's, Hb H, Hb CS",
+          "Hb Gower 1, Hb Gower 2, Hb Portland",
+          "Hb E, Hb C, Hb O-Arab",
+          "Hb S, Hb D-Punjab, Hb Lepore"
+        ],
+        answer: 2,
+        exp: "Embryonic hemoglobin ได้แก่ Hb Gower 1, Hb Gower 2 และ Hb Portland"
+      },
+      {
+        id: 15,
+        cat: "2",
+        catTitle: "หมวดที่ 2: บทที่ 4 การตรวจทางห้องปฏิบัติการและพันธุศาสตร์ของ Thalassemia",
+        q: "Hemoglobin ใดที่ตรวจพบปริมาณสูงในระยะทารกในครรภ์หรือแรกคลอดปกติ?",
+        options: [
+          "Hb A",
+          "Hb A₂",
+          "Hb F",
+          "Hb Gower 1",
+          "Hb Bart's"
+        ],
+        answer: 2,
+        exp: "Hb F (Fetal hemoglobin) จะตรวจพบในปริมาณสูงในระยะทารกในครรภ์หรือแรกคลอดปกติ"
+      },
+      {
+        id: 16,
+        cat: "2",
+        catTitle: "หมวดที่ 2: บทที่ 4 การตรวจทางห้องปฏิบัติการและพันธุศาสตร์ของ Thalassemia",
+        q: "ฮีโมโกลบินผิดปกติที่ไม่ก่อให้เกิดโรคโดยตัวเอง แต่เมื่อพบร่วมกับธาลัสซีเมียหรือฮีโมโกลบินผิดปกติชนิดอื่น จะก่อให้เกิดโรคได้ คือข้อใด?",
+        options: [
+          "Hb Bart's, Hb H",
+          "Hb Gower 1, Hb Gower 2, Hb Portland",
+          "Hb E, Hb C, Hb O-Arab, Hb D-Punjab",
+          "Hb A, Hb A₂, Hb F",
+          "Sulfhemoglobin, Methemoglobin, Carboxyhemoglobin"
+        ],
+        answer: 2,
+        exp: "ได้แก่ Hb E, Hb C, Hb O-Arab, Hb D-Punjab"
+      },
+      {
+        id: 17,
+        cat: "2",
+        catTitle: "หมวดที่ 2: บทที่ 4 การตรวจทางห้องปฏิบัติการและพันธุศาสตร์ของ Thalassemia",
+        q: "ข้อใดคือข้อดีของการตรวจ Hb Typing ด้วยวิธี Capillary Electrophoresis?",
+        options: [
+          "High separation efficiency, Short analysis time, Low sample and electrolyte consumption, Low waste generation",
+          "ใช้ตัวอย่างเลือดปริมาณมาก ราคาเครื่องมือถูกที่สุด และไม่ต้องใช้ไฟฟ้าในการแยก",
+          "สามารถตรวจหาลำดับเบสของดีเอ็นเอ (DNA sequencing) ได้โดยตรงในขั้นตอนเดียว",
+          "ใช้ตรวจคัดกรองภาวะขาดธาตุเหล็กแทนการตรวจ Serum ferritin ได้ 100%",
+          "เม็ดเลือดแดงไม่ถูกทำให้แตกตัวและสามารถนำกลับมาใช้ใหม่ได้"
+        ],
+        answer: 0,
+        exp: "ข้อดีของ Capillary Electrophoresis คือ High separation efficiency, Short analysis time, Low sample and electrolyte consumption, Low waste generation"
+      },
+      {
+        id: 18,
+        cat: "2",
+        catTitle: "หมวดที่ 2: บทที่ 4 การตรวจทางห้องปฏิบัติการและพันธุศาสตร์ของ Thalassemia",
+        q: "การเคลื่อนที่ของ Hemoglobin ในการตรวจแบบ Cellulose acetate Electrophoresis จะเคลื่อนที่อย่างไร?",
+        options: [
+          "จากขั้วบวกเข้าหาขั้วลบ",
+          "จากขั้วลบเข้าหาขั้วบวก",
+          "จากตรงกลางออกสู่ด้านข้างทั้งสองฝั่งเท่าๆ กัน",
+          "ไม่มีการเคลื่อนที่แต่เกิดการตกตะกอนอยู่กับที่",
+          "เคลื่อนที่ตามแรงโน้มถ่วงจากด้านบนลงสู่ด้านล่างโดยไม่อาศัยประจุไฟฟ้า"
+        ],
+        answer: 1,
+        exp: "ในการตรวจแบบ Cellulose acetate Electrophoresis ฮีโมโกลบินจะเคลื่อนที่จากขั้วลบเข้าหาขั้วบวก"
+      },
+      {
+        id: 19,
+        cat: "2",
+        catTitle: "หมวดที่ 2: บทที่ 4 การตรวจทางห้องปฏิบัติการและพันธุศาสตร์ของ Thalassemia",
+        q: "ข้อดีของวิธีการตรวจด้วย Starch gel electrophoresis คือข้อใด?",
+        options: [
+          "High resolving power and sharp zone, Component recovered",
+          "ไม่ต้องใช้ตัวกลางในการแยก และใช้เวลาตรวจเพียง 1 นาที",
+          "เป็นวิธีอัตโนมัติเต็มรูปแบบที่ไม่เกิดขยะทางห้องปฏิบัติการเลย",
+          "ใช้แยกชนิดของเกล็ดเลือดและเม็ดเลือดขาวได้พร้อมกัน",
+          "อ่านผลด้วยค่า Retention time จากกราฟโครมาโทกราฟี"
+        ],
+        answer: 0,
+        exp: "ข้อดีของ Starch gel electrophoresis คือ High resolving power and sharp zone, Component recovered"
+      },
+      {
+        id: 20,
+        cat: "2",
+        catTitle: "หมวดที่ 2: บทที่ 4 การตรวจทางห้องปฏิบัติการและพันธุศาสตร์ของ Thalassemia",
+        q: "ข้อใดจัดอยู่ในกลุ่ม Moving Boundary Electrophoresis?",
+        options: [
+          "Cellulose acetate electrophoresis",
+          "Starch gel electrophoresis",
+          "Capillary Electrophoresis",
+          "Agarose gel electrophoresis",
+          "Isoelectric focusing on polyacrylamide gel"
+        ],
+        answer: 2,
+        exp: "Capillary Electrophoresis จัดอยู่ในกลุ่ม Moving Boundary Electrophoresis"
+      },
+      {
+        id: 21,
+        cat: "2",
+        catTitle: "หมวดที่ 2: บทที่ 4 การตรวจทางห้องปฏิบัติการและพันธุศาสตร์ของ Thalassemia",
+        q: "ข้อใดจับคู่ประเภทของ Moving Boundary Electrophoresis และ Zone Electrophoresis ได้ถูกต้องตามสไลด์?",
+        options: [
+          "Moving Boundary = Gel electrophoresis; Zone = Capillary Electrophoresis",
+          "Moving Boundary = Capillary Electrophoresis; Zone = Gel / Cellulose acetate Electrophoresis",
+          "Moving Boundary = HPLC; Zone = Dot blot hybridization",
+          "Moving Boundary = OF/DCIP; Zone = RBC indices",
+          "ทั้ง Capillary Electrophoresis และ Cellulose acetate จัดเป็น Moving Boundary ทั้งคู่"
+        ],
+        answer: 1,
+        exp: "Moving Boundary electrophoresis = Capillary Electrophoresis และ Zone Electrophoresis = Gel / Cellulose acetate Electrophoresis"
+      },
+      {
+        id: 22,
+        cat: "2",
+        catTitle: "หมวดที่ 2: บทที่ 4 การตรวจทางห้องปฏิบัติการและพันธุศาสตร์ของ Thalassemia",
+        q: "การตรวจวินิจฉัย Thalassemia screening test จะต้องใช้การทดสอบใด?",
+        options: [
+          "HPLC และ Capillary Electrophoresis",
+          "Dot blot hybridization และ PCR",
+          "RBC indices, OF/DCIP",
+          "Osmotic fragility test และ Coombs' test",
+          "Bone marrow aspiration และ Flow cytometry"
+        ],
+        answer: 2,
+        exp: "การตรวจคัดกรอง (Thalassemia screening test) ใช้ RBC indices และ OF/DCIP"
+      },
+      {
+        id: 23,
+        cat: "2",
+        catTitle: "หมวดที่ 2: บทที่ 4 การตรวจทางห้องปฏิบัติการและพันธุศาสตร์ของ Thalassemia",
+        q: "Hemoglobinopathy ชนิดใดที่พบบ่อยและมีความสำคัญในประเทศไทย?",
+        options: [
+          "Hb S และ Hb C",
+          "Hb E และ Hb CS",
+          "Hb O-Arab และ Hb D-Punjab",
+          "Hb Lepore และ Hb Köln",
+          "Hb Gower 1 และ Hb Portland"
+        ],
+        answer: 1,
+        exp: "Hemoglobinopathy ที่พบบ่อยและมีความสำคัญในประเทศไทย คือ Hb E และ Hb CS (Constant Spring)"
+      },
+      {
+        id: 24,
+        cat: "2",
+        catTitle: "หมวดที่ 2: บทที่ 4 การตรวจทางห้องปฏิบัติการและพันธุศาสตร์ของ Thalassemia",
+        q: "Amino acid บนสายของ globin chain ตัวใดที่ทำให้เกิด Hb variant เป็น Hb E?",
+        options: [
+          "สาย β-chain amino acid ตำแหน่งที่ 6 เปลี่ยนจาก Glutamic acid เป็น Valine",
+          "สาย β-chain amino acid ตำแหน่งที่ 26 เปลี่ยนจาก Glutamine เป็น Lysine",
+          "สาย α-chain amino acid ตำแหน่งที่ 26 เปลี่ยนจาก Lysine เป็น Glutamine",
+          "สาย α-chain amino acid ตำแหน่งที่ 142 เปลี่ยนจาก Stop codon เป็น Glutamine",
+          "สาย γ-chain amino acid ตำแหน่งที่ 6 เปลี่ยนจาก Glutamic acid เป็น Lysine"
+        ],
+        answer: 1,
+        exp: "Hb E เกิดจากสาย β-chain amino acid ตำแหน่งที่ 26 เปลี่ยนจาก Glutamine เป็น Lysine"
+      },
+      {
+        id: 25,
+        cat: "2",
+        catTitle: "หมวดที่ 2: บทที่ 4 การตรวจทางห้องปฏิบัติการและพันธุศาสตร์ของ Thalassemia",
+        q: "Cordocentesis คืออะไร?",
+        options: [
+          "การเจาะดูดน้ำคร่ำเพื่อตรวจโครโมโซมของทารก",
+          "การตัดชิ้นเนื้อรก (Chorionic villus) มาตรวจดีเอ็นเอ",
+          "การเจาะเลือดสายสะดือทารกในครรภ์",
+          "การเจาะเลือดจากหลอดเลือดดำของมารดาเพื่อหาเซลล์ทารก",
+          "การเจาะไขกระดูกของทารกแรกคลอดทันทีหลังคลอด"
+        ],
+        answer: 2,
+        exp: "Cordocentesis คือ การเจาะเลือดสายสะดือทารกในครรภ์"
+      },
+      {
+        id: 26,
+        cat: "2",
+        catTitle: "หมวดที่ 2: บทที่ 4 การตรวจทางห้องปฏิบัติการและพันธุศาสตร์ของ Thalassemia",
+        q: "(--/-α) (β/β) เป็น genotype ของโรคใด?",
+        options: [
+          "คนปกติ (Normal)",
+          "α-thalassemia 1 trait",
+          "Hb Bart's hydrops fetalis",
+          "Thalassemia Hb H disease",
+          "Homozygous β-thalassemia"
+        ],
+        answer: 3,
+        exp: "(--/-α) (β/β) เป็น genotype ของโรค Thalassemia Hb H disease"
+      },
+      {
+        id: 27,
+        cat: "2",
+        catTitle: "หมวดที่ 2: บทที่ 4 การตรวจทางห้องปฏิบัติการและพันธุศาสตร์ของ Thalassemia",
+        q: "จาก Chromosome Diagram: ถ้าพ่อและแม่มี gene ดังนี้ βᴱ/β และ β/β สามารถให้กำเนิดบุตรที่ปกติ (ไม่เป็นโรคหรือไม่มีภาวะแฝง) กี่เปอร์เซ็นต์?",
+        options: [
+          "0 %",
+          "25 %",
+          "50 %",
+          "75 %",
+          "100 %"
+        ],
+        answer: 2,
+        exp: "หากพ่อและแม่มียีน βᴱ/β และ β/β จะสามารถให้กำเนิดบุตรที่ปกติ (β/β) ได้ 50 %"
+      },
+      {
+        id: 28,
+        cat: "2",
+        catTitle: "หมวดที่ 2: บทที่ 4 การตรวจทางห้องปฏิบัติการและพันธุศาสตร์ของ Thalassemia",
+        q: "วิธีการตรวจในข้อใด นิยมใช้ในการตรวจหายีนเพื่อตรวจวินิจฉัยโรค β-thalassemia?",
+        options: [
+          "Gap-PCR",
+          "Dot blot hybridization",
+          "Flow cytometry",
+          "Capillary electrophoresis",
+          "Osmotic fragility test"
+        ],
+        answer: 1,
+        exp: "Dot blot hybridization นิยมใช้ในการตรวจหายีนเพื่อตรวจวินิจฉัยโรค β-thalassemia"
+      },
+      {
+        id: 29,
+        cat: "2",
+        catTitle: "หมวดที่ 2: บทที่ 4 การตรวจทางห้องปฏิบัติการและพันธุศาสตร์ของ Thalassemia",
+        q: "Retention time (RT) ที่วัดได้จากเครื่อง High pressure liquid chromatography (HPLC) หมายถึงข้อใด?",
+        options: [
+          "เวลาที่ใช้ในการปั่นเหวี่ยงแยกพลาสมาออกจากเม็ดเลือดแดงก่อนนำเข้าเครื่อง",
+          "เวลาที่ตัวอย่างเลือดผู้ป่วยถูกใส่เข้าไปในเครื่องจนถึงการรายงานจุดสูงสุดของ elution peak (maximum point of elution peak)",
+          "เวลาที่ฮีโมโกลบินใช้ในการเคลื่อนที่จากขั้วลบไปยังขั้วบวกบนแผ่นเซลลูโลสอะซิเตต",
+          "เวลาที่เม็ดเลือดแดงเริ่มแตกตัวในน้ำเกลือความเข้มข้นต่ำจนกระทั่งแตกตัวครบ 100%",
+          "เวลาที่เครื่องใช้ในการล้างคอลัมน์หลังจากตรวจวิเคราะห์เสร็จสิ้นในแต่ละรอบ"
+        ],
+        answer: 1,
+        exp: "Retention time (RT) คือ เวลาที่ตัวอย่างเลือดผู้ป่วยถูกใส่เข้าไปในเครื่องจนถึงการรายงานจุดสูงสุดของ elution peak (maximum point of elution peak)"
+      },
+      {
+        id: 30,
+        cat: "2",
+        catTitle: "หมวดที่ 2: บทที่ 4 การตรวจทางห้องปฏิบัติการและพันธุศาสตร์ของ Thalassemia",
+        q: "High performance liquid chromatography (HPLC) จัดเป็นการตรวจทางห้องปฏิบัติการเพื่อการวินิจฉัยธาลัสซีเมียในระดับใด?",
+        options: [
+          "Screening test (การตรวจคัดกรองเบื้องต้น)",
+          "Confirmation test for Hb typing",
+          "Molecular DNA diagnosis (การตรวจยืนยันระดับยีน)",
+          "Prenatal surgical procedure",
+          "Bone marrow function test"
+        ],
+        answer: 1,
+        exp: "HPLC จัดเป็น Confirmation test for Hb typing"
+      },
+      {
+        id: 31,
+        cat: "3",
+        catTitle: "หมวดที่ 3: บทที่ 5 โรคโลหิตจางจากสาเหตุอื่นๆ และกลไก Hemolysis / Normocytic Anemia",
+        q: "โรค PNH เกิดจากการกลายพันธุ์ของยีน PIGA ซึ่งส่งผลให้เซลล์เม็ดเลือดขาดโครงสร้างใดบนเยื่อหุ้มเซลล์?",
+        options: [
+          "โปรตีน Spectrin และ Ankyrin",
+          "สารยึดเกาะ Glycosylphosphatidylinositol (GPI) anchor",
+          "เอนไซม์ Pyruvate kinase",
+          "ตัวรับ Erythropoietin receptor",
+          "โมเลกุล HLA class I"
+        ],
+        answer: 1,
+        exp: "การกลายพันธุ์ของยีน PIGA ส่งผลให้เซลล์เม็ดเลือดขาดสารยึดเกาะ Glycosylphosphatidylinositol (GPI) anchor บนเยื่อหุ้มเซลล์"
+      },
+      {
+        id: 32,
+        cat: "3",
+        catTitle: "หมวดที่ 3: บทที่ 5 โรคโลหิตจางจากสาเหตุอื่นๆ และกลไก Hemolysis / Normocytic Anemia",
+        q: "ข้อใดถูกต้องเกี่ยวกับ amino acid ใน globin change ในโรค Sickle cell anemia?",
+        options: [
+          "β₂ Amino acid เปลี่ยนไปจาก Glutamic acid เป็น Valine",
+          "β₂ Amino acid ตำแหน่งที่ 26 เปลี่ยนไปจาก Glutamic acid เป็น Lysine",
+          "α₂ Amino acid เปลี่ยนไปจาก Valine เป็น Glutamic acid",
+          "β₂ Amino acid เปลี่ยนไปจาก Glutamine เป็น Histidine",
+          "γ₂ Amino acid เปลี่ยนไปจาก Glutamic acid เป็น Cysteine"
+        ],
+        answer: 0,
+        exp: "ในโรค Sickle cell anemia มีการเปลี่ยนของ β₂ Amino acid จาก Glutamic acid เป็น Valine"
+      },
+      {
+        id: 33,
+        cat: "3",
+        catTitle: "หมวดที่ 3: บทที่ 5 โรคโลหิตจางจากสาเหตุอื่นๆ และกลไก Hemolysis / Normocytic Anemia",
+        q: "G6PD deficiency พบความผิดปกติของ RBC มีลักษณะอย่างไร?",
+        options: [
+          "Target cell",
+          "Sickle cell",
+          "Bite cell",
+          "Spherocyte",
+          "Tear drop cell"
+        ],
+        answer: 2,
+        exp: "ในภาวะ G6PD deficiency จะพบความผิดปกติของเม็ดเลือดแดงลักษณะ Bite cell"
+      },
+      {
+        id: 34,
+        cat: "3",
+        catTitle: "หมวดที่ 3: บทที่ 5 โรคโลหิตจางจากสาเหตุอื่นๆ และกลไก Hemolysis / Normocytic Anemia",
+        q: "G6PD deficiency มีความผิดปกติบน chromosome ใด?",
+        options: [
+          "Chromosome 11",
+          "Chromosome 16",
+          "Chromosome 9",
+          "X-chromosome",
+          "Y-chromosome"
+        ],
+        answer: 3,
+        exp: "G6PD deficiency มีความผิดปกติบน X-chromosome"
+      },
+      {
+        id: 35,
+        cat: "3",
+        catTitle: "หมวดที่ 3: บทที่ 5 โรคโลหิตจางจากสาเหตุอื่นๆ และกลไก Hemolysis / Normocytic Anemia",
+        q: "Hereditary elliptocytosis (HE) และ Hereditary pyropoikilocytosis (HPP) มีการถ่ายทอดทางพันธุกรรมต่างกันอย่างไร?",
+        options: [
+          "HE เกิดจากการถ่ายทอดแบบ autosomal recessive; HPP แบบ autosomal dominant",
+          "HE เกิดจากการถ่ายทอดทางพันธุกรรมแบบ autosomal dominant; HPP แบบ autosomal recessive",
+          "HE เกิดจากการถ่ายทอดแบบ X-linked recessive; HPP แบบ autosomal dominant",
+          "ทั้ง HE และ HPP ถ่ายทอดแบบ X-linked dominant",
+          "ทั้ง HE และ HPP ไม่ถ่ายทอดทางพันธุกรรม"
+        ],
+        answer: 1,
+        exp: "HE เกิดจากการถ่ายทอดทางพันธุกรรมแบบ autosomal dominant ส่วน HPP เป็นแบบ autosomal recessive"
+      },
+      {
+        id: 36,
+        cat: "3",
+        catTitle: "หมวดที่ 3: บทที่ 5 โรคโลหิตจางจากสาเหตุอื่นๆ และกลไก Hemolysis / Normocytic Anemia",
+        q: "ผลการตรวจ Osmotic fragility test ในผู้ป่วย Hereditary spherocytosis เป็นอย่างไร?",
+        options: [
+          "decreased osmotic fragility test",
+          "increased osmotic fragility test",
+          "normal osmotic fragility test",
+          "negative osmotic fragility test",
+          "unchanged osmotic fragility test"
+        ],
+        answer: 1,
+        exp: "ผลการตรวจ Osmotic fragility test ในผู้ป่วย Hereditary spherocytosis คือ increased osmotic fragility test"
+      },
+      {
+        id: 37,
+        cat: "3",
+        catTitle: "หมวดที่ 3: บทที่ 5 โรคโลหิตจางจากสาเหตุอื่นๆ และกลไก Hemolysis / Normocytic Anemia",
+        q: "Lab ใดใช้เพื่อตรวจการคัดกรองโรค Hereditary Spherocytosis?",
+        options: [
+          "DCIP test",
+          "Osmotic fragility test",
+          "Acid Elution test",
+          "Dot blot hybridization",
+          "Flow cytometry for CD55, CD59"
+        ],
+        answer: 1,
+        exp: "Lab ที่ใช้เพื่อตรวจการคัดกรองโรค Hereditary Spherocytosis คือ Osmotic fragility test"
+      },
+      {
+        id: 38,
+        cat: "3",
+        catTitle: "หมวดที่ 3: บทที่ 5 โรคโลหิตจางจากสาเหตุอื่นๆ และกลไก Hemolysis / Normocytic Anemia",
+        q: "ข้อใดจัดกลุ่มสาเหตุ Intrinsic Hemolytic causes (Hereditary) ได้ถูกต้องตามสไลด์?",
+        options: [
+          "Membrane: G6PD def | Enzyme: SCA | Heme/globin: HS, HE",
+          "Membrane: HS, HE, HPP, SAO | Enzyme: G6PD def | Heme/globin: SCA",
+          "Membrane: PNH | Enzyme: Thalassemia | Heme/globin: AIHA",
+          "Membrane: SCA, Hb E | Enzyme: HS, HE | Heme/globin: G6PD def",
+          "Membrane: Aplastic anemia | Enzyme: ACD | Heme/globin: Iron deficiency"
+        ],
+        answer: 1,
+        exp: "Intrinsic Hemolytic causes (Hereditary): Membrane ได้แก่ HS, HE, HPP, SAO | Enzyme ได้แก่ G6PD def | Heme/globin ได้แก่ SCA"
+      },
+      {
+        id: 39,
+        cat: "3",
+        catTitle: "หมวดที่ 3: บทที่ 5 โรคโลหิตจางจากสาเหตุอื่นๆ และกลไก Hemolysis / Normocytic Anemia",
+        q: "ข้อใดเป็นลักษณะของ iron study ในภาวะ Anemia of Chronic Disease?",
+        options: [
+          "Serum iron ต่ำ, TIBC สูง",
+          "Serum iron ต่ำ, TIBC ต่ำ",
+          "Serum iron สูง, TIBC สูง",
+          "Serum iron สูง, TIBC ต่ำ",
+          "Serum iron ปกติ, TIBC ปกติ"
+        ],
+        answer: 1,
+        exp: "ในภาวะ Anemia of Chronic Disease จะพบ Serum iron ต่ำ, TIBC ต่ำ"
+      },
+      {
+        id: 40,
+        cat: "3",
+        catTitle: "หมวดที่ 3: บทที่ 5 โรคโลหิตจางจากสาเหตุอื่นๆ และกลไก Hemolysis / Normocytic Anemia",
+        q: "ข้อใดตรงกับผลการตรวจในภาวะ Iron deficiency erythropoiesis ตามสไลด์?",
+        options: [
+          "Serum iron = Decrease, TIBC = Decrease, Transferrin = Decrease, transferrin saturation = Decrease, serum ferritin = Increase",
+          "Serum iron = Decrease, total iron binding capacity (TIBC) = Increased, Transferrin = Decrease, transferrin saturation = Decrease, serum ferritin = Decrease",
+          "Serum iron = Increased, TIBC = Increased, Transferrin = Increased, transferrin saturation = Increased, serum ferritin = Increased",
+          "Serum iron = Normal, TIBC = Decrease, Transferrin = Normal, transferrin saturation = Increased, serum ferritin = Normal",
+          "Serum iron = Decrease, TIBC = Normal, Transferrin = Increased, transferrin saturation = Increased, serum ferritin = Increased"
+        ],
+        answer: 1,
+        exp: "ตามสไลด์ Iron deficiency erythropoiesis: Serum iron = Decrease, TIBC = Increased, Transferrin = Decrease, transferrin saturation = Decrease, serum ferritin = Decrease"
+      },
+      {
+        id: 41,
+        cat: "3",
+        catTitle: "หมวดที่ 3: บทที่ 5 โรคโลหิตจางจากสาเหตุอื่นๆ และกลไก Hemolysis / Normocytic Anemia",
+        q: "ภาวะเสียเลือดปริมาณมาก (massive blood loss) หมายถึงอะไร?",
+        options: [
+          "เสียเลือดมากกว่า 10% ของปริมาตรเลือดในร่างกายภายใน 24 ชั่วโมง หรือมากกว่า 15 mL/min",
+          "เสียเลือดมากกว่า 1 เท่าของปริมาตรเลือดในร่างกายภายในระยะเวลา 24 ชั่วโมง หรือเสียเลือดมากกว่าร้อยละ 50 ของปริมาตรเลือดในร่างกายภายในระยะเวลา 3 ชั่วโมง หรือเสียเลือดมากกว่า 150 mL/min",
+          "เสียเลือดมากกว่า 500 mL ต่อสัปดาห์ ติดต่อกันเป็นเวลา 1 เดือน",
+          "เสียเลือดประจำเดือนมากกว่าวันละ 20 mL เป็นเวลา 5 วัน",
+          "ปริมาตรเลือดในร่างกายผู้ชายลดลงไป 5 mL/kg และผู้หญิงลดลงไป 3 mL/kg"
+        ],
+        answer: 1,
+        exp: "Massive blood loss หมายถึง เสียเลือด > 1 เท่าของปริมาตรเลือดใน 24 ชม. หรือ > ร้อยละ 50 ของปริมาตรเลือดใน 3 ชม. หรือ > 150 mL/min (ปริมาตรเลือดผู้ชาย 70 mL/kg ผู้หญิง 65 mL/kg)"
+      },
+      {
+        id: 42,
+        cat: "3",
+        catTitle: "หมวดที่ 3: บทที่ 5 โรคโลหิตจางจากสาเหตุอื่นๆ และกลไก Hemolysis / Normocytic Anemia",
+        q: "ข้อใดตรงกับการตรวจพบ Reticulocyte count สูง ในผู้ป่วย Normochromic Normocytic anemia?",
+        options: [
+          "มีภาวะ Aplastic anemia",
+          "มีภาวะขาดธาตุเหล็กรุนแรง",
+          "มี Hemolysis หรือ blood loss",
+          "มีภาวะไตวายเรื้อรัง",
+          "มีภาวะ Bone marrow suppression จากยาเคมีบำบัด"
+        ],
+        answer: 2,
+        exp: "Reticulocyte count สูงในผู้ป่วย Normochromic Normocytic anemia บ่งชี้ว่ามี Hemolysis หรือ blood loss"
+      },
+      {
+        id: 43,
+        cat: "3",
+        catTitle: "หมวดที่ 3: บทที่ 5 โรคโลหิตจางจากสาเหตุอื่นๆ และกลไก Hemolysis / Normocytic Anemia",
+        q: "ภาวะใดต่อไปนี้เป็น Normochromic Normocytic anemia ที่เกิดจาก bone marrow failure?",
+        options: [
+          "Thalassemia major",
+          "Hereditary spherocytosis",
+          "Aplastic anemia",
+          "Iron deficiency anemia",
+          "Sickle cell anemia"
+        ],
+        answer: 2,
+        exp: "Aplastic anemia เป็น Normochromic Normocytic anemia ที่เกิดจาก bone marrow failure"
+      },
+      {
+        id: 44,
+        cat: "3",
+        catTitle: "หมวดที่ 3: บทที่ 5 โรคโลหิตจางจากสาเหตุอื่นๆ และกลไก Hemolysis / Normocytic Anemia",
+        q: "Anemia of chronic inflammation ที่พบบ่อย ได้แก่โรคใด?",
+        options: [
+          "G6PD deficiency, Pyruvate kinase deficiency",
+          "Kidney disease, rheumatoid arthritis",
+          "Acute appendicitis, massive trauma",
+          "Hereditary elliptocytosis, Southeast Asian Ovalocytosis",
+          "Alpha-thalassemia trait, Beta-thalassemia trait"
+        ],
+        answer: 1,
+        exp: "Anemia of chronic inflammation ที่พบบ่อย ได้แก่ Kidney disease, rheumatoid arthritis"
+      },
+      {
+        id: 45,
+        cat: "3",
+        catTitle: "หมวดที่ 3: บทที่ 5 โรคโลหิตจางจากสาเหตุอื่นๆ และกลไก Hemolysis / Normocytic Anemia",
+        q: "Reticulocyte count ต่ำในผู้ป่วย Normocytic anemia บ่งบอกถึงสาเหตุใด?",
+        options: [
+          "Acute hemorrhage",
+          "Intravascular hemolysis",
+          "Bone marrow suppression",
+          "Hypersplenism",
+          "Acute hemolytic crisis"
+        ],
+        answer: 2,
+        exp: "Reticulocyte count ต่ำในผู้ป่วย Normocytic anemia บ่งบอกถึง Bone marrow suppression"
+      },
+      {
+        id: 46,
+        cat: "3",
+        catTitle: "หมวดที่ 3: บทที่ 5 โรคโลหิตจางจากสาเหตุอื่นๆ และกลไก Hemolysis / Normocytic Anemia",
+        q: "Chronic infections ที่พบบ่อยในการเกิด Normochromic Normocytic Anemia คือข้อใด?",
+        options: [
+          "การติดเชื้อไวรัสไข้หวัดใหญ่ระยะเฉียบพลัน 2 วัน",
+          "Viral infection : HIV/AIDS or chronic hepatitis",
+          "การติดเชื้อแบคทีเรียที่ผิวหนังเฉพาะที่ขนาดเล็ก",
+          "การติดเชื้อไวรัสโรต้าที่ทำให้เกิดท้องเสียเฉียบพลัน",
+          "การติดเชื้อพยาธิปากขอ"
+        ],
+        answer: 1,
+        exp: "Chronic infections ที่พบบ่อยในการเกิด Normochromic Normocytic Anemia ได้แก่ Viral infection : HIV/AIDS or chronic hepatitis"
+      },
+      {
+        id: 47,
+        cat: "3",
+        catTitle: "หมวดที่ 3: บทที่ 5 โรคโลหิตจางจากสาเหตุอื่นๆ และกลไก Hemolysis / Normocytic Anemia",
+        q: "ลักษณะเม็ดเลือดแดงในภาวะ Normochromic Normocytic anemia มักเป็นอย่างไร?",
+        options: [
+          "มีขนาดเล็กกว่าปกติและติดสีจาง",
+          "มีขนาดใหญ่กว่าปกติและติดสีเข้ม",
+          "มีขนาดและการติดสีปกติ",
+          "มีรูปร่างเป็นรูปเคียวทั้งหมด",
+          "มีขนาดเล็กกลมและไม่มี Central pallor ทั้งหมด"
+        ],
+        answer: 2,
+        exp: "เม็ดเลือดแดงในภาวะ Normochromic Normocytic anemia มักมีขนาดและการติดสีปกติ"
+      },
+      {
+        id: 48,
+        cat: "3",
+        catTitle: "หมวดที่ 3: บทที่ 5 โรคโลหิตจางจากสาเหตุอื่นๆ และกลไก Hemolysis / Normocytic Anemia",
+        q: "เกณฑ์ค่าดัชนีเม็ดเลือดแดง (Red Blood Cell Indices) ในข้อใดที่จัดอยู่ในกลุ่ม Normochromic Normocytic Anemia?",
+        options: [
+          "MCV 65 fL, MCHC 28 g/dL",
+          "MCV 88 fL, MCHC 33 g/dL",
+          "MCV 112 fL, MCHC 34 g/dL",
+          "MCV 72 fL, MCHC 36 g/dL",
+          "MCV 105 fL, MCHC 29 g/dL"
+        ],
+        answer: 1,
+        exp: "คำตอบที่ถูกต้องคือ B. MCV 88 fL, MCHC 33 g/dL ซึ่งอยู่ในเกณฑ์ขนาดและการติดสีปกติ"
+      },
+      {
+        id: 49,
+        cat: "3",
+        catTitle: "หมวดที่ 3: บทที่ 5 โรคโลหิตจางจากสาเหตุอื่นๆ และกลไก Hemolysis / Normocytic Anemia",
+        q: "Marker ใช้สำหรับตรวจยืนยันโรค PNH ด้วยวิธี flow cytometry คือข้อใด?",
+        options: [
+          "CD3, CD4",
+          "CD19, CD20",
+          "CD34, CD117",
+          "CD55, CD59",
+          "CD41, CD61"
+        ],
+        answer: 3,
+        exp: "Marker ที่ใช้สำหรับตรวจยืนยันโรค PNH ด้วยวิธี flow cytometry คือ CD55, CD59"
+      }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D", "E"];
+    let currentMode = "instant"; // 'instant' | 'exam'
+    let currentCat = "all";
+    let userAnswers = {}; // { questionId: optionIndex }
+    let examSubmitted = false;
+
+    function renderQuiz() {
+      const listEl = document.getElementById("questionList");
+      const filtered = QUESTIONS.filter(item => currentCat === "all" || item.cat === currentCat);
+
+      listEl.innerHTML = filtered.map(item => {
+        const selected = userAnswers[item.id];
+        const isAnswered = selected !== undefined;
+        const showEvaluation = (currentMode === "instant" && isAnswered) || (currentMode === "exam" && examSubmitted);
+
+        let cardClass = "question-card";
+        let statusHtml = "";
+
+        if (showEvaluation && isAnswered) {
+          if (selected === item.answer) {
+            cardClass += " answered-correct";
+            statusHtml = `<span class="q-status correct">✓ ตอบถูก</span>`;
+          } else {
+            cardClass += " answered-wrong";
+            statusHtml = `<span class="q-status wrong">✗ ตอบผิด (เฉลยข้อ ${LETTERS[item.answer]})</span>`;
+          }
+        } else if (showEvaluation && !isAnswered) {
+          cardClass += " answered-wrong";
+          statusHtml = `<span class="q-status wrong">ไม่ได้เลือกคำตอบ (เฉลยข้อ ${LETTERS[item.answer]})</span>`;
+        }
+
+        const optionsHtml = item.options.map((optText, idx) => {
+          let btnClass = "option-btn";
+          if (showEvaluation) {
+            if (idx === item.answer) {
+              btnClass += " correct-choice";
+            } else if (selected === idx && idx !== item.answer) {
+              btnClass += " wrong-choice";
+            }
+          } else if (selected === idx) {
+            btnClass += " selected";
+          }
+
+          const disabledAttr = (currentMode === "instant" && isAnswered) || (currentMode === "exam" && examSubmitted)
+            ? "disabled"
+            : "";
+
+          return `
+            <button type="button" class="${btnClass}" ${disabledAttr} onclick="selectOption(${item.id}, ${idx})">
+              <span class="opt-letter">${LETTERS[idx]}</span>
+              <span class="opt-text">${optText}</span>
+            </button>
+          `;
+        }).join("");
+
+        return `
+          <article class="${cardClass}" id="q-card-${item.id}">
+            <div class="q-meta">
+              <span class="q-badge">ข้อที่ ${item.id} • ${item.catTitle}</span>
+              ${statusHtml}
+            </div>
+            <h3 class="q-title">${item.id}. ${item.q}</h3>
+            <div class="options-grid">
+              ${optionsHtml}
+            </div>
+            <div class="explanation-box ${showEvaluation ? "visible" : ""}">
+              <strong>เฉลยข้อ ${LETTERS[item.answer]}:</strong> ${item.exp}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      updateStats();
+    }
+
+    function selectOption(questionId, optionIdx) {
+      if (currentMode === "instant" && userAnswers[questionId] !== undefined) {
+        return;
+      }
+      if (currentMode === "exam" && examSubmitted) {
+        return;
+      }
+      userAnswers[questionId] = optionIdx;
+      renderQuiz();
+    }
+
+    function updateStats() {
+      const total = QUESTIONS.length;
+      const answeredIds = Object.keys(userAnswers);
+      const answeredCount = answeredIds.length;
+
+      let correctCount = 0;
+      answeredIds.forEach(id => {
+        const qObj = QUESTIONS.find(q => q.id === Number(id));
+        if (qObj && userAnswers[id] === qObj.answer) {
+          correctCount++;
+        }
+      });
+
+      document.getElementById("answeredCounter").textContent = `ตอบแล้ว ${answeredCount} / ${total} ข้อ`;
+
+      const scorePill = document.getElementById("scorePill");
+      if (currentMode === "exam" && !examSubmitted) {
+        scorePill.textContent = `รอส่งตรวจ (${answeredCount}/${total})`;
+      } else {
+        scorePill.textContent = `คะแนน: ${correctCount} / ${total}`;
+      }
+
+      const pct = Math.round((answeredCount / total) * 100);
+      document.getElementById("progressBar").style.width = `${pct}%`;
+
+      const banner = document.getElementById("resultBanner");
+      if ((currentMode === "instant" && answeredCount === total) || (currentMode === "exam" && examSubmitted)) {
+        const scorePct = Math.round((correctCount / total) * 100);
+        document.getElementById("resultHeadline").textContent = `สรุปผลคะแนน: ${correctCount} / ${total} คะแนน (${scorePct}%)`;
+        document.getElementById("resultSubtext").textContent = `ตอบถูก ${correctCount} ข้อ จากทั้งหมด ${total} ข้อ สามารถตรวจสอบคำอธิบายรายข้อได้ด้านล่าง`;
+        banner.classList.add("visible");
+      } else {
+        banner.classList.remove("visible");
+      }
+    }
+
+    function setMode(mode) {
+      if (mode === currentMode) return;
+      currentMode = mode;
+      examSubmitted = false;
+
+      document.getElementById("modeInstantBtn").classList.toggle("active", mode === "instant");
+      document.getElementById("modeExamBtn").classList.toggle("active", mode === "exam");
+
+      const showSubmit = mode === "exam";
+      document.getElementById("submitExamBtn").style.display = showSubmit ? "inline-flex" : "none";
+      document.getElementById("footerSubmitBtn").style.display = showSubmit ? "inline-flex" : "none";
+
+      renderQuiz();
+    }
+
+    function setCategory(cat) {
+      currentCat = cat;
+      document.querySelectorAll(".filter-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-cat") === cat);
+      });
+      renderQuiz();
+    }
+
+    function submitExam() {
+      examSubmitted = true;
+      document.getElementById("submitExamBtn").style.display = "none";
+      document.getElementById("footerSubmitBtn").style.display = "none";
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetQuiz() {
+      userAnswers = {};
+      examSubmitted = false;
+      if (currentMode === "exam") {
+        document.getElementById("submitExamBtn").style.display = "inline-flex";
+        document.getElementById("footerSubmitBtn").style.display = "inline-flex";
+      }
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
